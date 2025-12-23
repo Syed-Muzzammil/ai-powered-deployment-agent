@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Ollama / local files
+*.log
+
+# Vercel
+.vercel/
+
+# OS
+.DS_Store
+.vercel

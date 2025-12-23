@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agentic Deployer</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    input { width: 400px; padding: 8px; }
+    button { padding: 8px 16px; }
+    pre { background: #f4f4f4; padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Agentic AI Deployment Interface 🚀</h2>
+
+<input id="command" placeholder="deploy website-1 or GitHub link" />
+<button onclick="deploy()">Deploy</button>
+
+<h3>Output:</h3>
+<pre id="output"></pre>
+<script>
+function deploy() {
+  const commandInput = document.getElementById("command");
+  const button = document.querySelector("button");
+  const outputBox = document.getElementById("output");
+
+  const command = commandInput.value;
+
+  // 🔄 Loading state
+  button.disabled = true;
+  button.innerText = "Deploying...";
+  outputBox.textContent = "⏳ Deployment in progress...\n";
+
+  fetch("/deploy", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ command })
+  })
+  .then(res => res.json())
+  .then(data => {
+    let result = data.output || data.error || "";
+
+    if (data.live_url) {
+      result += "\n\n✅ Deployment successful\n";
+      result += "🌍 Live URL: " + data.live_url;
+    }
+
+    outputBox.textContent = result;
+  })
+  .catch(err => {
+    outputBox.textContent = "❌ Error occurred";
+  })
+  .finally(() => {
+    // 🔁 Restore button
+    button.disabled = false;
+    button.innerText = "Deploy";
+  });
+}
+</script>
+
+
+</body>
+</html>
+
